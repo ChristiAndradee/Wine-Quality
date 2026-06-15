@@ -5,8 +5,6 @@ from imblearn.over_sampling import SMOTE
 
 from utils import save, PASTA_DATASETS, COLUNAS_CATEGORICAS
 
-# Nomes das colunas conforme o arquivo winequality.names (Cortez et al., 2009).
-# 11 atributos físico-químicos de entrada + atributo de saída 'quality'.
 COLUNAS = [
     'fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar',
     'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density',
@@ -15,8 +13,6 @@ COLUNAS = [
 
 
 class PreparadorDados:
-    """Concentra todo o fluxo de dados: monta a base única (tintos + brancos),
-    trata, codifica, divide em treino/teste e balanceia o treino com SMOTE."""
 
     COLUNA_ALVO = 'quality'
 
@@ -31,8 +27,6 @@ class PreparadorDados:
         self.caminho_combinado = f'{PASTA_DATASETS}/winequality-combined.csv'
 
     def build(self):
-        """Lê os dados dos vinhos tintos e brancos, aplica os nomes das colunas,
-        marca a origem (wine_type) e grava a base combinada em datasets/."""
         tinto  = pd.read_csv(self.caminho_tinto,  sep=';')
         branco = pd.read_csv(self.caminho_branco, sep=';')
 
@@ -51,7 +45,6 @@ class PreparadorDados:
         return base
 
     def clean(self, base):
-        """Remove duplicatas exatas e codifica a coluna categórica wine_type."""
         base_tratada = base.copy()
 
         if self.remover_duplicatas:

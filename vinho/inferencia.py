@@ -34,13 +34,13 @@ class Inferidor:
 if __name__ == "__main__":
 
     vinhos_novos = pd.DataFrame([
-        {   #vinho tinto encorpado, acidez alta, pouco alcool
+        {
             'fixed acidity': 9.2, 'volatile acidity': 0.52, 'citric acid': 0.31,
             'residual sugar': 2.4, 'chlorides': 0.083, 'free sulfur dioxide': 8,
             'total sulfur dioxide': 28, 'density': 0.9985, 'pH': 3.28,
             'sulphates': 0.68, 'alcohol': 10.1, 'wine_type': 'red',
         },
-        {   # vinho branco leve, residual sugar alto, bom alcool
+        {
             'fixed acidity': 6.1, 'volatile acidity': 0.18, 'citric acid': 0.42,
             'residual sugar': 8.7, 'chlorides': 0.022, 'free sulfur dioxide': 48,
             'total sulfur dioxide': 142, 'density': 0.9935, 'pH': 3.14,
